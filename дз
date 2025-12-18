@@ -1,0 +1,150 @@
+#include <stdio.h>
+#include <math.h>
+#include <locale.h>
+
+// Функции для вычисления площади
+float area_round(float r) {
+    return 3.14 * r * r;
+}
+
+float area_rectangle(float a, float b) {
+    return a * b;
+}
+
+float area_triangle(float a, float b, float c) {
+    float p = (a + b + c) / 2;
+    return sqrt(p * (p - a) * (p - b) * (p - c));
+}
+
+// Функции для рисования фигур
+void draw_round(int radius) {
+    printf("\nРисунок круга:\n");
+    for (int i = 0; i < 2 * radius; i++) {
+        for (int j = 0; j < 2 * radius; j++) {
+            if ((i - radius) * (i - radius) + (j - radius) * (j - radius) <= radius * radius) {
+                printf("* ");
+            }
+            else {
+                printf("  ");
+            }
+        }
+        printf("\n");
+    }
+}
+
+void draw_rectangle(int width, int height) {
+    printf("\nРисунок прямоугольника:\n");
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            printf("* ");
+        }
+        printf("\n");
+    }
+}
+
+void draw_triangle(int size) {
+    printf("\nРисунок треугольника:\n");
+    for (int i = 1; i <= size; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("* ");
+        }
+        printf("\n");
+    }
+}
+
+// Функции для вывода определений
+void definition_round() {
+    printf("\nКруг - геометрическая фигура, все точки которой равноудалены от центра\n");
+}
+
+void definition_rectangle() {
+    printf("\nПрямоугольник - четырехугольник, у которого все углы прямые\n");
+}
+
+void definition_triangle() {
+    printf("\nТреугольник - геометрическая фигура, образованная тремя отрезками, которые соединяют три точки, не лежащие на одной прямой\n");
+}
+
+int main() {
+    setlocale(LC_ALL, "Rus");
+
+    int figure, operation;
+    float a, b, c, r;
+
+    printf("ВЫБОР ФИГУРЫ:\n");
+    printf("1 - Круг\n");
+    printf("2 - Прямоугольник\n");
+    printf("3 - Треугольник\n");
+    printf("Ваш выбор: ");
+    scanf("%d", &figure);
+
+    printf("\nВЫБОР ОПЕРАЦИИ:\n");
+    printf("1 - Рассчитать площадь\n");
+    printf("2 - Вывести определение фигуры\n");
+    printf("3 - Нарисовать фигуру\n");
+    printf("Ваш выбор: ");
+    scanf("%d", &operation);
+
+    switch (figure) {
+    case 1: // Круг
+        if (operation == 1 || operation == 3) {
+            printf("Введите радиус круга: ");
+            scanf("%f", &r);
+        }
+
+        if (operation == 1) {
+            printf("Площадь круга: %.2f\n", area_round(r));
+        }
+        else if (operation == 2) {
+            definition_round();
+        }
+        else if (operation == 3) {
+            draw_round((int)r);
+        }
+        break;
+
+    case 2: // Прямоугольник
+        if (operation == 1 || operation == 3) {
+            printf("Введите ширину прямоугольника: ");
+            scanf("%f", &a);
+            printf("Введите высоту прямоугольника: ");
+            scanf("%f", &b);
+        }
+
+        if (operation == 1) {
+            printf("Площадь прямоугольника: %.2f\n", area_rectangle(a, b));
+        }
+        else if (operation == 2) {
+            definition_rectangle();
+        }
+        else if (operation == 3) {
+            draw_rectangle((int)a, (int)b);
+        }
+        break;
+
+    case 3: // Треугольник
+        if (operation == 1) {
+            printf("Введите первую сторону треугольника: ");
+            scanf("%f", &a);
+            printf("Введите вторую сторону треугольника: ");
+            scanf("%f", &b);
+            printf("Введите третью сторону треугольника: ");
+            scanf("%f", &c);
+            printf("Площадь треугольника: %.2f\n", area_triangle(a, b, c));
+        }
+        else if (operation == 2) {
+            definition_triangle();
+        }
+        else if (operation == 3) {
+            printf("Введите размер треугольника: ");
+            scanf("%f", &a);
+            draw_triangle((int)a);
+        }
+        break;
+
+    default:
+        printf("Неверный выбор фигуры!\n");
+    }
+
+    return 0;
+}
